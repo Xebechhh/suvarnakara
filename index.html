@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suvarnakara, A Living Guild of Goldsmiths</title>
+<meta name="description" content="Hallmark-certified, handcrafted jewellery, rooted in the ancient Suvarnakara Shreni. Every piece carries the guild's seal of trust.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* =========================================================
+   TOKENS
+========================================================= */
+:root {
+  /* Palette, deliberately not the AI-default cream+terracotta */
+  --ink: #1A1614;            /* warm near-black */
+  --ink-2: #221D19;          /* elevated surface on dark */
+  --parchment: #F5EFE2;      /* aged off-white */
+  --parchment-2: #EDE6D4;    /* deeper parchment */
+  --gold: #B08D3F;           /* antique / patinated gold, not shiny */
+  --gold-2: #8F7130;         /* deeper gold */
+  --maroon: #7A1E28;         /* deep sindoor */
+  --verdigris: #3E5C4A;      /* oxidized copper, the accent */
+  --stone: #6B6258;          /* warm neutral */
+  --stone-2: #423B34;
+
+  /* Type scale */
+  --display: "Fraunces", Georgia, serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Spacing */
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-y: clamp(80px, 12vw, 160px);
+}
+
+/* =========================================================
+   RESET
+========================================================= */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--parchment);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.55;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+
+/* =========================================================
+   UTILITY
+========================================================= */
+.container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.eyebrow::before {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 30, "WONK" 0;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* =========================================================
+   NAV
+========================================================= */
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(26, 22, 20, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(176, 141, 63, 0.15);
+  transition: all 0.4s ease;
+}
+.nav.on-light {
+  background: rgba(245, 239, 226, 0.9);
+  border-bottom: 1px solid rgba(26, 22, 20, 0.08);
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--parchment);
+  transition: color 0.4s;
+}
+.nav.on-light .nav-brand { color: var(--ink); }
+.nav-brand svg { width: 32px; height: 32px; }
+.nav-brand-text {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  font-variation-settings: "SOFT" 50;
+}
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--body);
+  font-size: 13px;
+  letter-spacing: 0.05em;
+  color: var(--parchment);
+  opacity: 0.85;
+  transition: opacity 0.2s, color 0.4s;
+  position: relative;
+  padding: 4px 0;
+}
+.nav.on-light .nav-links a { color: var(--ink); }
+.nav-links a:hover { opacity: 1; }
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cart {
+  color: var(--parchment);
+  transition: color 0.4s;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.nav.on-light .nav-cart { color: var(--ink); }
+.nav-cart .icon {
+  padding: 6px;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+.nav-cart .icon:hover { background: rgba(176, 141, 63, 0.15); }
+
+@media (max-width: 800px) {
+  .nav-links { display: none; }
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  background: var(--ink);
+  color: var(--parchment);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 120px var(--gutter) 80px;
+}
+
+/* Subtle grain */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(176, 141, 63, 0.08), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(122, 30, 40, 0.06), transparent 45%);
+  pointer-events: none;
+}
+
+.hero-seal {
+  position: absolute;
+  right: -8%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(72vh, 780px);
+  height: min(72vh, 780px);
+  opacity: 0.18;
+  animation: sealSpin 120s linear infinite;
+  pointer-events: none;
+}
+@keyframes sealSpin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1440px;
+  margin: 0 auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-seal { opacity: 0.10; right: -30%; }
+}
+
+.hero-eyebrow {
+  color: var(--gold);
+  margin-bottom: 32px;
+}
+.hero-title {
+  font-size: clamp(48px, 8.4vw, 128px);
+  font-variation-settings: "opsz" 144, "SOFT" 40, "wght" 340;
+  color: var(--parchment);
+  letter-spacing: -0.035em;
+  margin-bottom: 28px;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-variation-settings: "opsz" 144, "SOFT" 90, "wght" 300;
+}
+.hero-lede {
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
+  color: rgba(245, 239, 226, 0.78);
+  max-width: 480px;
+  margin-bottom: 42px;
+}
+.hero-ctas {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn-primary {
+  padding: 16px 28px;
+  background: var(--gold);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  transition: transform 0.2s, background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.btn-primary:hover { background: #C9A24A; transform: translateY(-1px); }
+.btn-primary svg { width: 14px; height: 14px; }
+.btn-secondary {
+  padding: 16px 8px;
+  color: var(--parchment);
+  font-family: var(--body);
+  font-weight: 400;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid rgba(245, 239, 226, 0.3);
+}
+.btn-secondary:hover { border-bottom-color: var(--gold); }
+
+/* Hero side attestation */
+.hero-attest {
+  border-left: 1px solid rgba(176, 141, 63, 0.25);
+  padding-left: 28px;
+  max-width: 380px;
+  margin-left: auto;
+}
+@media (max-width: 900px) { .hero-attest { display: none; } }
+.hero-attest-mark {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: 20px;
+}
+.hero-attest-quote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.35;
+  font-variation-settings: "SOFT" 80, "wght" 350;
+  color: rgba(245, 239, 226, 0.88);
+  margin-bottom: 24px;
+}
+.hero-attest-cite {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(245, 239, 226, 0.5);
+  text-transform: uppercase;
+}
+
+/* Scroll cue */
+.scroll-cue {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: rgba(245, 239, 226, 0.6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  z-index: 3;
+}
+.scroll-cue-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, transparent, var(--gold));
+  animation: scrollLine 2s ease-in-out infinite;
+}
+@keyframes scrollLine {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+/* =========================================================
+   MARQUEE STRIP, running metadata band
+========================================================= */
+.strip {
+  background: var(--ink);
+  color: var(--gold);
+  border-top: 1px solid rgba(176, 141, 63, 0.2);
+  border-bottom: 1px solid rgba(176, 141, 63, 0.2);
+  overflow: hidden;
+  padding: 14px 0;
+}
+.strip-track {
+  display: flex;
+  gap: 60px;
+  animation: marquee 45s linear infinite;
+  width: max-content;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.strip-item { display: inline-flex; align-items: center; gap: 60px; }
+.strip-item::after { content: "◈"; color: var(--maroon); }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* =========================================================
+   COLLECTION
+========================================================= */
+.section {
+  padding: var(--section-y) 0;
+}
+.section-head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+  margin-bottom: 72px;
+}
+@media (max-width: 700px) {
+  .section-head { grid-template-columns: 1fr; }
+}
+.section-title {
+  font-size: clamp(40px, 5.8vw, 88px);
+  font-variation-settings: "opsz" 144, "SOFT" 30, "wght" 380;
+  letter-spacing: -0.03em;
+  max-width: 780px;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--maroon);
+  font-variation-settings: "opsz" 144, "SOFT" 80, "wght" 340;
+}
+.section-side {
+  max-width: 320px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--stone);
+}
+
+.collection-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+@media (max-width: 900px) { .collection-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .collection-grid { grid-template-columns: 1fr; } }
+
+.product {
+  background: var(--parchment-2);
+  padding: 0 0 28px;
+  position: relative;
+  transition: background 0.4s;
+  cursor: pointer;
+  overflow: hidden;
+}
+.product:hover { background: #E4DCC5; }
+.product:hover .product-badge { opacity: 1; }
+.product:hover .product-visual img { transform: scale(1.04); }
+.product-badge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 44px;
+  height: 44px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  z-index: 3;
+  background: rgba(245, 239, 226, 0.9);
+  border-radius: 50%;
+  padding: 2px;
+}
+.product-visual {
+  height: 380px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  background: #ded4bd;
+  position: relative;
+}
+.product-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(26, 22, 20, 0.08) 100%);
+  pointer-events: none;
+}
+.product-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.65, 0.3, 1);
+  filter: saturate(0.92) contrast(1.02);
+}
+.product-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  padding: 0 32px;
+}
+.product-info {
+  padding-top: 4px;
+}
+.product-info h3 {
+  font-family: var(--display);
+  font-size: 22px;
+  font-variation-settings: "SOFT" 50, "wght" 400;
+  margin-bottom: 6px;
+  letter-spacing: -0.01em;
+}
+.product-karigar {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--stone);
+  text-transform: uppercase;
+}
+.product-karigar span { color: var(--maroon); }
+.product-price {
+  font-family: var(--display);
+  font-size: 20px;
+  font-variation-settings: "SOFT" 50, "wght" 380;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   KARIGAR FEATURE
+========================================================= */
+.karigar {
+  background: var(--ink);
+  color: var(--parchment);
+  padding: var(--section-y) 0;
+  position: relative;
+  overflow: hidden;
+}
+.karigar-inner {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .karigar-inner { grid-template-columns: 1fr; gap: 48px; }
+}
+.karigar-portrait {
+  aspect-ratio: 4/5;
+  background: var(--ink-2);
+  position: relative;
+  overflow: hidden;
+}
+.karigar-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.9) contrast(1.05) brightness(0.92);
+  transition: transform 1.2s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.karigar-portrait:hover img { transform: scale(1.03); }
+.karigar-portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 22, 20, 0) 40%, rgba(26, 22, 20, 0.75) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+.karigar-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(122, 30, 40, 0.15) 0%, transparent 60%);
+  z-index: 2;
+  pointer-events: none;
+}
+.karigar-portrait-tag {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  right: 24px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  z-index: 3;
+  text-transform: uppercase;
+}
+
+/* Karigar gallery, small grid of bench shots */
+.karigar-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 56px;
+}
+@media (max-width: 700px) {
+  .karigar-gallery { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .karigar-gallery-item:last-child { display: none; }
+}
+.karigar-gallery-item {
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--ink-2);
+  position: relative;
+}
+.karigar-gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.85) contrast(1.05) brightness(0.9);
+  transition: transform 0.8s cubic-bezier(0.2, 0.65, 0.3, 1), filter 0.4s;
+}
+.karigar-gallery-item:hover img {
+  transform: scale(1.05);
+  filter: saturate(1) contrast(1.05) brightness(1);
+}
+.karigar-gallery-item-tag {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  z-index: 3;
+  text-transform: uppercase;
+  background: rgba(26, 22, 20, 0.8);
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+.karigar-content h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-variation-settings: "opsz" 144, "SOFT" 40, "wght" 350;
+  color: var(--parchment);
+  margin: 24px 0 32px;
+  letter-spacing: -0.02em;
+}
+.karigar-content h2 em {
+  font-style: italic;
+  color: var(--gold);
+  font-variation-settings: "opsz" 144, "SOFT" 90, "wght" 300;
+}
+.karigar-content p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: rgba(245, 239, 226, 0.72);
+  margin-bottom: 20px;
+  max-width: 520px;
+}
+.karigar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(176, 141, 63, 0.2);
+}
+.karigar-stat-num {
+  font-family: var(--display);
+  font-size: 40px;
+  font-variation-settings: "SOFT" 50, "wght" 350;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.karigar-stat-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(245, 239, 226, 0.55);
+  text-transform: uppercase;
+}
+
+/* =========================================================
+   EXCHANGE, old-gold ritual section
+========================================================= */
+.exchange {
+  background: var(--parchment-2);
+  padding: var(--section-y) 0;
+  position: relative;
+}
+.exchange-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .exchange-inner { grid-template-columns: 1fr; gap: 56px; }
+}
+.exchange-visual {
+  aspect-ratio: 1;
+  background: var(--parchment);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  max-width: 540px;
+  margin: 0 auto;
+}
+.exchange-visual::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px dashed var(--gold);
+  border-radius: 50%;
+  opacity: 0.4;
+}
+.exchange-visual svg {
+  width: 55%;
+  color: var(--gold-2);
+}
+.exchange-content h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-variation-settings: "opsz" 144, "SOFT" 40, "wght" 380;
+  margin: 24px 0 24px;
+  letter-spacing: -0.02em;
+}
+.exchange-content h2 em {
+  font-style: italic;
+  color: var(--verdigris);
+}
+.exchange-content p {
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--stone-2);
+  max-width: 500px;
+  margin-bottom: 32px;
+}
+.exchange-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 32px;
+}
+.exchange-step {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  gap: 24px;
+  padding: 20px 0;
+  border-bottom: 1px solid rgba(26, 22, 20, 0.08);
+  align-items: center;
+}
+.exchange-step:last-child { border-bottom: none; }
+.exchange-step-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  color: var(--maroon);
+}
+.exchange-step-name {
+  font-family: var(--display);
+  font-size: 20px;
+  font-variation-settings: "SOFT" 40, "wght" 400;
+  letter-spacing: -0.01em;
+}
+.exchange-step-arrow {
+  color: var(--gold);
+  font-size: 20px;
+}
+
+/* =========================================================
+   PILLARS, Provenance, Trust, Conscience, Craft
+========================================================= */
+.pillars {
+  padding: var(--section-y) 0;
+  background: var(--parchment);
+}
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin-top: 72px;
+  border-top: 1px solid rgba(26, 22, 20, 0.15);
+  border-left: 1px solid rgba(26, 22, 20, 0.15);
+}
+@media (max-width: 900px) { .pillars-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .pillars-grid { grid-template-columns: 1fr; } }
+
+.pillar {
+  padding: 48px 32px 40px;
+  border-right: 1px solid rgba(26, 22, 20, 0.15);
+  border-bottom: 1px solid rgba(26, 22, 20, 0.15);
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: background 0.3s;
+}
+.pillar:hover { background: var(--parchment-2); }
+.pillar-index {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  margin-bottom: auto;
+}
+.pillar-title {
+  font-family: var(--display);
+  font-size: 32px;
+  font-variation-settings: "SOFT" 60, "wght" 380;
+  letter-spacing: -0.02em;
+  margin: 20px 0 16px;
+}
+.pillar-title em {
+  font-style: italic;
+  font-variation-settings: "SOFT" 100, "wght" 320;
+  color: var(--maroon);
+}
+.pillar p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--stone-2);
+}
+
+/* =========================================================
+   GUILD STORY, heritage section
+========================================================= */
+.guild {
+  background: var(--ink);
+  color: var(--parchment);
+  padding: var(--section-y) 0;
+  position: relative;
+  overflow: hidden;
+}
+.guild-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+.guild-eyebrow {
+  color: var(--gold);
+  justify-content: center;
+  display: inline-flex;
+}
+.guild-eyebrow::before {
+  background: var(--gold);
+}
+.guild-eyebrow::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+  margin-left: 12px;
+}
+.guild h2 {
+  font-size: clamp(36px, 5.5vw, 80px);
+  font-variation-settings: "opsz" 144, "SOFT" 50, "wght" 320;
+  color: var(--parchment);
+  margin: 32px 0 40px;
+  letter-spacing: -0.02em;
+}
+.guild h2 em {
+  font-style: italic;
+  color: var(--gold);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 300;
+}
+.guild-quote {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: clamp(18px, 1.6vw, 22px);
+  line-height: 1.5;
+  font-variation-settings: "SOFT" 80, "wght" 350;
+  color: rgba(245, 239, 226, 0.82);
+  max-width: 720px;
+  margin: 0 auto 20px;
+}
+.guild-cite {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 72px;
+}
+
+/* Timeline */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid rgba(176, 141, 63, 0.2);
+  text-align: left;
+}
+@media (max-width: 700px) {
+  .timeline { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+}
+.timeline-item {
+  position: relative;
+  padding-top: 20px;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0;
+  width: 24px;
+  height: 1px;
+  background: var(--gold);
+}
+.timeline-era {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.timeline-label {
+  font-family: var(--display);
+  font-size: 20px;
+  font-variation-settings: "SOFT" 50, "wght" 400;
+  color: var(--parchment);
+  margin-bottom: 8px;
+  letter-spacing: -0.01em;
+}
+.timeline-note {
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(245, 239, 226, 0.55);
+}
+
+/* =========================================================
+   NEWSLETTER + FOOTER
+========================================================= */
+.footer-cta {
+  background: var(--maroon);
+  color: var(--parchment);
+  padding: var(--section-y) 0;
+  position: relative;
+  overflow: hidden;
+}
+.footer-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 30% 40%, rgba(176, 141, 63, 0.15), transparent 50%);
+}
+.footer-cta-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+@media (max-width: 800px) { .footer-cta-inner { grid-template-columns: 1fr; } }
+.footer-cta h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  font-variation-settings: "opsz" 144, "SOFT" 40, "wght" 340;
+  letter-spacing: -0.025em;
+  color: var(--parchment);
+}
+.footer-cta h2 em {
+  font-style: italic;
+  color: var(--gold);
+  font-variation-settings: "opsz" 144, "SOFT" 100, "wght" 300;
+}
+.footer-cta-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 480px;
+  margin-left: auto;
+}
+.footer-cta-note {
+  font-size: 14px;
+  color: rgba(245, 239, 226, 0.75);
+  line-height: 1.55;
+}
+.footer-cta-input {
+  display: flex;
+  border-bottom: 1px solid rgba(245, 239, 226, 0.3);
+  padding: 12px 0;
+}
+.footer-cta-input input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--parchment);
+  font-family: var(--body);
+  font-size: 16px;
+  padding: 4px 0;
+}
+.footer-cta-input input::placeholder { color: rgba(245, 239, 226, 0.5); }
+.footer-cta-input button {
+  color: var(--gold);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+}
+.footer-cta-input button:hover { color: var(--parchment); }
+
+footer {
+  background: var(--ink);
+  color: var(--parchment);
+  padding: 80px 0 40px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 64px;
+}
+@media (max-width: 800px) { .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; } }
+@media (max-width: 500px) { .footer-grid { grid-template-columns: 1fr; } }
+.footer-brand-svg { width: 44px; height: 44px; color: var(--gold); margin-bottom: 20px; }
+.footer-brand-name {
+  font-family: var(--display);
+  font-size: 28px;
+  font-variation-settings: "SOFT" 50, "wght" 400;
+  letter-spacing: 0.02em;
+  margin-bottom: 20px;
+  color: var(--parchment);
+}
+.footer-brand-copy {
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(245, 239, 226, 0.6);
+  max-width: 340px;
+}
+.footer-col-title {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.footer-col a {
+  font-size: 14px;
+  color: rgba(245, 239, 226, 0.75);
+  transition: color 0.2s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(176, 141, 63, 0.15);
+  padding-top: 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom-copy {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: rgba(245, 239, 226, 0.5);
+  text-transform: uppercase;
+}
+.footer-hallmark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+.footer-hallmark svg { width: 20px; height: 20px; }
+
+/* =========================================================
+   REVEAL ANIMATIONS
+========================================================= */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 1s cubic-bezier(0.2, 0.65, 0.3, 1), transform 1s cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<nav class="nav" id="nav">
+  <a href="#" class="nav-brand">
+    <!-- Guild seal icon -->
+    <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+      <circle cx="20" cy="20" r="18" />
+      <circle cx="20" cy="20" r="14" stroke-dasharray="2 3" />
+      <path d="M20 8 L23 15 L30 15 L24.5 19.5 L27 27 L20 22 L13 27 L15.5 19.5 L10 15 L17 15 Z" fill="currentColor" fill-opacity="0.85" stroke="none" />
+      <circle cx="20" cy="20" r="2" fill="currentColor" stroke="none" />
+    </svg>
+    <span class="nav-brand-text">SUVARNAKARA</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#karigar">Karigars</a></li>
+    <li><a href="#exchange">Old-Gold Exchange</a></li>
+    <li><a href="#guild">The Guild</a></li>
+    <li><a href="#">Journal</a></li>
+  </ul>
+  <div class="nav-cart">
+    <span style="font-family: var(--mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; opacity: 0.7;">EN · ₹</span>
+    <a href="#" class="icon" aria-label="Search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+    </a>
+    <a href="#" class="icon" aria-label="Bag">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8 L18 8 L19 21 L5 21 Z"/><path d="M9 8 V6 A3 3 0 0 1 15 6 V8"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <!-- Rotating guild seal watermark, signature element -->
+  <svg class="hero-seal" viewBox="0 0 800 800" fill="none" stroke="currentColor" stroke-width="1.5" style="color: var(--gold);">
+    <circle cx="400" cy="400" r="380" />
+    <circle cx="400" cy="400" r="340" stroke-dasharray="1 8" />
+    <circle cx="400" cy="400" r="260" />
+    <circle cx="400" cy="400" r="220" stroke-dasharray="3 6" />
+    <!-- Inner seal motif, stylised eight-petal lotus (guild symbol) -->
+    <g transform="translate(400 400)">
+      <g id="petals">
+        <path d="M0 -180 Q 40 -100 0 -60 Q -40 -100 0 -180 Z" fill="currentColor" fill-opacity="0.35"/>
+      </g>
+      <use href="#petals" transform="rotate(45)"/>
+      <use href="#petals" transform="rotate(90)"/>
+      <use href="#petals" transform="rotate(135)"/>
+      <use href="#petals" transform="rotate(180)"/>
+      <use href="#petals" transform="rotate(225)"/>
+      <use href="#petals" transform="rotate(270)"/>
+      <use href="#petals" transform="rotate(315)"/>
+      <circle r="55" fill="currentColor" fill-opacity="0.45"/>
+      <circle r="24" fill="var(--ink)" stroke="currentColor" stroke-width="1"/>
+    </g>
+    <!-- Sanskrit-inspired border text (decorative marks) -->
+    <g fill="currentColor">
+      <circle cx="400" cy="30" r="3"/>
+      <circle cx="400" cy="770" r="3"/>
+      <circle cx="30" cy="400" r="3"/>
+      <circle cx="770" cy="400" r="3"/>
+    </g>
+  </svg>
+
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow hero-eyebrow">Est. Gupta Era · Reimagined 2026</div>
+      <h1 class="hero-title">
+        Every piece carries<br>
+        the guild's <em>seal of trust.</em>
+      </h1>
+      <p class="hero-lede">
+        A modern jewellery house rooted in the 2,500-year-old Suvarnakara Shreni, the goldsmiths' guild of ancient India. Hallmark-certified, artisan-named, and always weighed in daylight.
+      </p>
+      <div class="hero-ctas">
+        <a href="#collection" class="btn-primary">
+          Explore the Collection
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 7 L13 7 M8 2 L13 7 L8 12"/></svg>
+        </a>
+        <a href="#guild" class="btn-secondary">The Guild Story</a>
+      </div>
+    </div>
+
+    <aside class="hero-attest">
+      <div class="hero-attest-mark">Arthashastra · Book II, Ch. 13</div>
+      <p class="hero-attest-quote">
+        "Let the king protect the deposits of the guild, and honour agreements made within it, for the guild is the keeper of the craft's honour."
+      </p>
+      <div class="hero-attest-cite">Kautilya, 4th Century BCE</div>
+    </aside>
+  </div>
+
+  <div class="scroll-cue">
+    <span>SCROLL</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+</section>
+
+<!-- ============ RUNNING STRIP ============ -->
+<div class="strip">
+  <div class="strip-track">
+    <span class="strip-item">BIS Hallmark 22K & 18K</span>
+    <span class="strip-item">Named Karigar on Every Piece</span>
+    <span class="strip-item">Recycled Gold · Traceable Sourcing</span>
+    <span class="strip-item">Old-Gold Exchange Accepted</span>
+    <span class="strip-item">Guild Cooperative · 8 Partner Workshops</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="strip-item">BIS Hallmark 22K & 18K</span>
+    <span class="strip-item">Named Karigar on Every Piece</span>
+    <span class="strip-item">Recycled Gold · Traceable Sourcing</span>
+    <span class="strip-item">Old-Gold Exchange Accepted</span>
+    <span class="strip-item">Guild Cooperative · 8 Partner Workshops</span>
+  </div>
+</div>
+
+<!-- ============ COLLECTION ============ -->
+<section class="section" id="collection">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">
+        The <em>Amaravati</em> Drop.<br>
+        Small batch. Named artisan.
+      </h2>
+      <div class="section-side">
+        <div class="eyebrow" style="margin-bottom: 16px;">Collection I of IV</div>
+        Fourteen pieces, released monthly. Each hallmarked by BIS and stamped with the karigar's initials on the reverse.
+      </div>
+    </div>
+
+    <div class="collection-grid reveal">
+
+      <!-- Product 1, Stackable Ring Trio -->
+      <article class="product">
+        <svg class="product-badge" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--maroon);">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 2"/>
+          <text x="22" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="currentColor" stroke="none">BIS</text>
+        </svg>
+        <div class="product-visual">
+          <img src="https://images.unsplash.com/photo-1631982690223-8aa4be0a2497?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Three stacking gold rings" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-info">
+            <h3>Trikona Stack</h3>
+            <div class="product-karigar">By <span>Karigar Rameshwar</span> · Jaipur</div>
+          </div>
+          <div class="product-price">₹28,400</div>
+        </div>
+      </article>
+
+      <!-- Product 2, Statement Ear Cuff -->
+      <article class="product">
+        <svg class="product-badge" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--maroon);">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 2"/>
+          <text x="22" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="currentColor" stroke="none">BIS</text>
+        </svg>
+        <div class="product-visual">
+          <img src="https://images.unsplash.com/photo-1620656798579-1984d9e87df7?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Layered gold jewellery worn" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-info">
+            <h3>Padma Ear Vine</h3>
+            <div class="product-karigar">By <span>Karigar Meena</span> · Nagercoil</div>
+          </div>
+          <div class="product-price">₹42,800</div>
+        </div>
+      </article>
+
+      <!-- Product 3, Delicate Chain -->
+      <article class="product">
+        <svg class="product-badge" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--maroon);">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 2"/>
+          <text x="22" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="currentColor" stroke="none">BIS</text>
+        </svg>
+        <div class="product-visual">
+          <img src="https://images.unsplash.com/photo-1611107683227-e9060eccd846?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Delicate gold chain necklace" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-info">
+            <h3>Nakshatra Chain</h3>
+            <div class="product-karigar">By <span>Karigar Anil</span> · Kolkata</div>
+          </div>
+          <div class="product-price">₹18,600</div>
+        </div>
+      </article>
+
+      <!-- Product 4, Signet Ring -->
+      <article class="product">
+        <svg class="product-badge" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--maroon);">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 2"/>
+          <text x="22" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="currentColor" stroke="none">BIS</text>
+        </svg>
+        <div class="product-visual">
+          <img src="https://images.unsplash.com/photo-1611955167811-4711904bb9f8?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Gold signet ring with intricate detail" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-info">
+            <h3>Shreni Signet</h3>
+            <div class="product-karigar">By <span>Karigar Tarun</span> · Bengaluru</div>
+          </div>
+          <div class="product-price">₹36,200</div>
+        </div>
+      </article>
+
+      <!-- Product 5, Bangle Pair -->
+      <article class="product">
+        <svg class="product-badge" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--maroon);">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 2"/>
+          <text x="22" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="currentColor" stroke="none">BIS</text>
+        </svg>
+        <div class="product-visual">
+          <img src="https://images.unsplash.com/photo-1543294001-f7cd5d7fb516?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Three gold-toned rings with detail" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-info">
+            <h3>Vaidhya Trio</h3>
+            <div class="product-karigar">By <span>Karigar Devi</span> · Thrissur</div>
+          </div>
+          <div class="product-price">₹54,900</div>
+        </div>
+      </article>
+
+      <!-- Product 6, Single Hoop Earring -->
+      <article class="product">
+        <svg class="product-badge" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1" style="color: var(--maroon);">
+          <circle cx="22" cy="22" r="20"/>
+          <circle cx="22" cy="22" r="16" stroke-dasharray="1 2"/>
+          <text x="22" y="26" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="currentColor" stroke="none">BIS</text>
+        </svg>
+        <div class="product-visual">
+          <img src="https://images.unsplash.com/photo-1685970731194-e27b477e87ba?fm=jpg&q=75&w=800&auto=format&fit=crop" alt="Gold pendant necklace with detail" loading="lazy">
+        </div>
+        <div class="product-meta">
+          <div class="product-info">
+            <h3>Amaravati Crest</h3>
+            <div class="product-karigar">By <span>Karigar Meena</span> · Nagercoil</div>
+          </div>
+          <div class="product-price">₹32,100</div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ KARIGAR FEATURE ============ -->
+<section class="karigar" id="karigar">
+  <div class="container">
+    <div class="karigar-inner">
+      <div class="karigar-portrait reveal">
+        <img src="https://images.unsplash.com/photo-1715374033196-0ff662284a7e?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Karigar Rameshwar at the bench, hand-crafting a piece" loading="lazy">
+        <div class="karigar-portrait-tag">Karigar 03 · Rameshwar of Jaipur · 14 years at the bench</div>
+      </div>
+
+      <div class="karigar-content reveal">
+        <div class="eyebrow" style="color: var(--gold);">The Living Guild</div>
+        <h2>The craftsman is <em>the product.</em></h2>
+        <p>
+          In the ancient Suvarnakara Shreni, reputation was collective. A single dishonest goldsmith could damage the trust of the entire guild's seal. So craftsmen policed each other's standards, not out of rule, but out of shared incentive.
+        </p>
+        <p>
+          We've revived that idea. Every Suvarnakara piece is stamped, on the reverse, with the initials of the karigar who made it. Their name appears on your invoice. When you buy a Trikona Stack, you're buying Rameshwar's fourteen years at the bench.
+        </p>
+
+        <div class="karigar-stats">
+          <div>
+            <div class="karigar-stat-num">8</div>
+            <div class="karigar-stat-lbl">Partner Workshops</div>
+          </div>
+          <div>
+            <div class="karigar-stat-num">32</div>
+            <div class="karigar-stat-lbl">Named Karigars</div>
+          </div>
+          <div>
+            <div class="karigar-stat-num">14y</div>
+            <div class="karigar-stat-lbl">Avg. Bench Time</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Karigar gallery, three bench shots -->
+    <div class="karigar-gallery reveal">
+      <div class="karigar-gallery-item">
+        <img src="https://images.unsplash.com/photo-1624585179018-25699030cb8f?fm=jpg&q=75&w=600&auto=format&fit=crop" alt="Torch work at the bench" loading="lazy">
+        <div class="karigar-gallery-item-tag">Meena, Nagercoil</div>
+      </div>
+      <div class="karigar-gallery-item">
+        <img src="https://images.unsplash.com/photo-1628058494685-6c2f796ac24a?fm=jpg&q=75&w=600&auto=format&fit=crop" alt="Hand tool detailing on metal" loading="lazy">
+        <div class="karigar-gallery-item-tag">Anil, Kolkata</div>
+      </div>
+      <div class="karigar-gallery-item">
+        <img src="https://images.unsplash.com/photo-1608112169461-48616144c894?fm=jpg&q=75&w=600&auto=format&fit=crop" alt="Fine engraving at the workshop" loading="lazy">
+        <div class="karigar-gallery-item-tag">Tarun, Bengaluru</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ OLD-GOLD EXCHANGE ============ -->
+<section class="exchange" id="exchange">
+  <div class="container">
+    <div class="exchange-inner">
+      <div class="exchange-visual reveal">
+        <svg viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <!-- Melt & recast motif, cyclical arrows -->
+          <path d="M120 40 Q 200 40 200 120 Q 200 200 120 200 Q 40 200 40 120 Q 40 40 120 40" stroke-dasharray="4 6"/>
+          <!-- Old gold ring on left -->
+          <ellipse cx="70" cy="120" rx="20" ry="22"/>
+          <path d="M55 118 Q 55 105 70 105 Q 85 105 85 118" stroke-opacity="0.4"/>
+          <!-- Arrow to center -->
+          <path d="M100 120 L 120 120 M 115 115 L 120 120 L 115 125"/>
+          <!-- Crucible / flame in center -->
+          <path d="M120 100 L 140 100 L 138 130 L 122 130 Z" fill="currentColor" fill-opacity="0.4"/>
+          <path d="M126 95 Q 130 85 134 95 M 129 90 Q 130 82 131 90"/>
+          <!-- Arrow to right -->
+          <path d="M140 120 L 160 120 M 155 115 L 160 120 L 155 125"/>
+          <!-- New pendant on right -->
+          <path d="M170 105 L 190 105 L 195 130 L 165 130 Z" fill="currentColor" fill-opacity="0.5"/>
+          <circle cx="180" cy="117" r="3" fill="var(--parchment)"/>
+        </svg>
+      </div>
+
+      <div class="exchange-content reveal">
+        <div class="eyebrow">The Melt-and-Recast Ritual</div>
+        <h2>Bring your <em>heirloom.</em><br>Wear it anew.</h2>
+        <p>
+          The Suvarnakara Shreni built its wealth not on new gold, but on recirculating it. We revive that model. Bring in your grandmother's bangle. We weigh it in daylight, credit the gold value, and cast something you'll wear on Fridays.
+        </p>
+
+        <div class="exchange-steps">
+          <div class="exchange-step">
+            <div class="exchange-step-num">01</div>
+            <div class="exchange-step-name">Weigh & assay in-store</div>
+            <div class="exchange-step-arrow">→</div>
+          </div>
+          <div class="exchange-step">
+            <div class="exchange-step-num">02</div>
+            <div class="exchange-step-name">Same-day credit at spot price</div>
+            <div class="exchange-step-arrow">→</div>
+          </div>
+          <div class="exchange-step">
+            <div class="exchange-step-num">03</div>
+            <div class="exchange-step-name">Recast into a new piece, karigar-signed</div>
+            <div class="exchange-step-arrow">→</div>
+          </div>
+          <div class="exchange-step">
+            <div class="exchange-step-num">04</div>
+            <div class="exchange-step-name">Delivered with provenance certificate</div>
+            <div class="exchange-step-arrow">✦</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PILLARS ============ -->
+<section class="pillars">
+  <div class="container">
+    <div class="section-head reveal">
+      <h2 class="section-title">Four <em>oaths,</em><br>held in common.</h2>
+      <div class="section-side">
+        Written into every workshop contract, printed on every invoice, and enforced by the cooperative, not just marketing copy.
+      </div>
+    </div>
+
+    <div class="pillars-grid reveal">
+      <div class="pillar">
+        <div class="pillar-index">Oath I</div>
+        <h3 class="pillar-title"><em>Provenance</em></h3>
+        <p>Every gram is traceable to source. We work exclusively with two certified refiners, publishing the audit trail on request. Recycled gold, when used, is disclosed on the invoice, not hidden.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-index">Oath II</div>
+        <h3 class="pillar-title"><em>Trust</em></h3>
+        <p>BIS hallmarking is our floor, not our ceiling. Each piece carries the karigar's initials on the reverse, the ancient guild's practice of collective reputation, made personal again.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-index">Oath III</div>
+        <h3 class="pillar-title"><em>Conscience</em></h3>
+        <p>Piece-rate minimums for master artisans. Stipends for apprentices. The Shreni's welfare ethic, ensuring craftsmen shared in the value they made, codified as our lower bound, not our upper.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-index">Oath IV</div>
+        <h3 class="pillar-title"><em>Craft</em></h3>
+        <p>Small-batch releases, monthly. Each drop is fourteen pieces or fewer. No factory runs, no unnamed hands, visible handwork you can trace to a bench in Jaipur, Kolkata, or Nagercoil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUILD STORY ============ -->
+<section class="guild" id="guild">
+  <div class="container">
+    <div class="guild-inner">
+      <div class="eyebrow guild-eyebrow">The 2,500-Year Continuity</div>
+      <h2>We didn't <em>invent</em> the guild.<br>We just brought it back.</h2>
+      <p class="guild-quote">
+        "The Suvarnakara Shreni was, in essence, a trade union, a democratic government and a technological institute, combined into a single body, that survived, in various forms, from the 6th century BCE through the 12th century CE."
+      </p>
+      <div class="guild-cite">R.C. Majumdar, Corporate Life in Ancient India</div>
+
+      <div class="timeline reveal">
+        <div class="timeline-item">
+          <div class="timeline-era">Vedic Era</div>
+          <div class="timeline-label">1500–500 BCE</div>
+          <div class="timeline-note">Rigveda mentions organised groups of metal-workers, weavers, and carpenters.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-era">Mauryan</div>
+          <div class="timeline-label">4th–2nd c. BCE</div>
+          <div class="timeline-note">Arthashastra codifies guild law and appoints the Suvarnadhyaksha, state superintendent of goldsmiths.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-era">Gupta</div>
+          <div class="timeline-label">320–550 CE</div>
+          <div class="timeline-note">Guild seals appear on coins and copper-plate grants. Corporate power at its peak.</div>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-era">Now</div>
+          <div class="timeline-label">2026 →</div>
+          <div class="timeline-note">The seal returns. Named karigars, cooperative sourcing, and BIS hallmark as modern guild stamp.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWSLETTER CTA ============ -->
+<section class="footer-cta">
+  <div class="container">
+    <div class="footer-cta-inner">
+      <h2>The next drop, <em>in your inbox,</em><br>48 hours before anyone else.</h2>
+      <div class="footer-cta-form">
+        <p class="footer-cta-note">One quiet email a month. Never sold. No design licensing fees, no third-party lists.</p>
+        <div class="footer-cta-input">
+          <input type="email" placeholder="your@email.com" aria-label="Email address">
+          <button>Join the Guild →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <svg class="footer-brand-svg" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="20" cy="20" r="18" />
+          <circle cx="20" cy="20" r="14" stroke-dasharray="2 3" />
+          <path d="M20 8 L23 15 L30 15 L24.5 19.5 L27 27 L20 22 L13 27 L15.5 19.5 L10 15 L17 15 Z" fill="currentColor" stroke="none" />
+          <circle cx="20" cy="20" r="2" fill="var(--ink)" stroke="none" />
+        </svg>
+        <div class="footer-brand-name">SUVARNAKARA</div>
+        <p class="footer-brand-copy">A modern jewellery cooperative rooted in the ancient Suvarnakara Shreni. Bengaluru workshop, eight partner benches, BIS hallmarked.</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Shop</div>
+        <ul>
+          <li><a href="#">Rings</a></li>
+          <li><a href="#">Earrings</a></li>
+          <li><a href="#">Necklaces</a></li>
+          <li><a href="#">Bangles</a></li>
+          <li><a href="#">Bespoke Commission</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">The Guild</div>
+        <ul>
+          <li><a href="#">Our Karigars</a></li>
+          <li><a href="#">Old-Gold Exchange</a></li>
+          <li><a href="#">Journal</a></li>
+          <li><a href="#">Workshop Visits</a></li>
+          <li><a href="#">Repair Service</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Care</div>
+        <ul>
+          <li><a href="#">Contact</a></li>
+          <li><a href="#">Shipping & Returns</a></li>
+          <li><a href="#">Hallmark Certification</a></li>
+          <li><a href="#">Sizing Guide</a></li>
+          <li><a href="#">Book Consultation</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom-copy">© 2026 Suvarnakara Cooperative · Bengaluru · Made with care</div>
+      <div class="footer-hallmark">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.2">
+          <circle cx="10" cy="10" r="8"/>
+          <circle cx="10" cy="10" r="5" stroke-dasharray="1 1"/>
+          <text x="10" y="12.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="5" fill="currentColor" stroke="none">22K</text>
+        </svg>
+        BIS Certified · Reg. No. IN-BLR-24-7891
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Nav becomes light when scrolling over parchment sections
+const nav = document.getElementById('nav');
+const lightSections = document.querySelectorAll('.section, .exchange, .pillars, footer, .footer-cta');
+const darkSections = document.querySelectorAll('.hero, .karigar, .guild');
+
+function updateNavTheme() {
+  const navRect = { top: 0, bottom: 60 };
+  let onLight = false;
+  lightSections.forEach(sec => {
+    const rect = sec.getBoundingClientRect();
+    if (rect.top < 60 && rect.bottom > 60) onLight = true;
+  });
+  nav.classList.toggle('on-light', onLight);
+}
+window.addEventListener('scroll', updateNavTheme, { passive: true });
+updateNavTheme();
+
+// Reveal on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
